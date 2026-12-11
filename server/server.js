@@ -1,50 +1,63 @@
 import "dotenv/config";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { connectDatabase } from "./config/db.js";
-import contactRoutes from "./routes/contactRoutes.js";
+import { createContactRoutes } from "./routes/contactRoutes.js";
 import { contactLimiter } from "./middleware/rateLimiter.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
-const app = express();
-const port = Number(process.env.PORT || 5000);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const resumePath = path.join(__dirname, "public", "resume.pdf");
-const clientBuildPath = path.resolve(__dirname, "../client/dist");
-const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173").split(",").map((origin) => origin.trim()).filter(Boolean);
+export function createApp({
+  databaseConnector = connectDatabase,
+  ContactModel,
+  contactRateLimiter = contactLimiter,
+  handleError = errorHandler,
+} = {}) {
+  const app = express();
+  const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
-app.disable("x-powered-by");
-app.use(helmet());
-app.use(cors({
-  origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-    return callback(new Error("Origin is not allowed by CORS."));
-  }
-}));
-app.use(express.json({ limit: "10kb" }));
+  app.disable("x-powered-by");
+  app.set("trust proxy", 1);
+  app.use(helmet());
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin))
+          return callback(null, true);
+        return callback(new Error("Origin is not allowed by CORS."));
+      },
+    }),
+  );
+  app.use(express.json({ limit: "10kb" }));
 
-app.get("/api/health", (req, res) => res.json({ status: "ok" }));
-app.get("/api/resume", (req, res) => {
-  res.download(resumePath, "Ankit-Jadoun-Resume.pdf", (error) => {
-    if (error && !res.headersSent) res.status(404).json({ message: "Resume PDF has not been added yet." });
-  });
-});
-app.use("/api/contact", contactLimiter, contactRoutes);
-app.use(express.static(clientBuildPath, { index: false }));
-app.get("*", (req, res, next) => {
-  if (req.path.startsWith("/api/")) return next();
-  res.sendFile(path.join(clientBuildPath, "index.html"), (error) => {
-    if (error && !res.headersSent) next(error);
-  });
-});
-app.use(errorHandler);
+  app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 
-connectDatabase().catch((error) => {
-  console.error("MongoDB connection failed:", error.message);
-  process.exitCode = 1;
-}).finally(() => {
-  app.listen(port, () => console.log("Portfolio API listening on port " + port));
-});
+  const ensureMongoConnection = async (_req, res, next) => {
+    try {
+      await databaseConnector();
+      return next();
+    } catch {
+      return res
+        .status(503)
+        .json({
+          message:
+            "The contact form is temporarily unavailable. Please try again later.",
+        });
+    }
+  };
+
+  app.use(
+    "/api/contact",
+    contactRateLimiter,
+    ensureMongoConnection,
+    createContactRoutes({ ContactModel }),
+  );
+  app.use(handleError);
+  return app;
+}
+
+const app = createApp();
+export default app;
