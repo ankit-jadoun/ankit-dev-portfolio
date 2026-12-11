@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b12" />
+    <meta name="description" content="Ankit Jadoun is a full stack developer building thoughtful digital products with the MERN stack." />
+    <meta name="keywords" content="Ankit Jadoun, full stack developer, MERN stack, React, Node.js, portfolio" />
+    <meta name="author" content="Ankit Jadoun" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ankit Jadoun | Full Stack Developer | MERN Stack" />
+    <meta property="og:description" content="Thoughtful digital products, from first sketch to production." />
+    <meta property="og:url" content="https://ankit.dev/" />
+    <meta property="og:image" content="https://ankit.dev/og-image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ankit Jadoun | Full Stack Developer | MERN Stack" />
+    <meta name="twitter:description" content="Thoughtful digital products, from first sketch to production." />
+    <link rel="canonical" href="https://ankit.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        const saved = localStorage.getItem("ankit-theme");
+        const theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ankit Jadoun",
+        "url": "https://ankit.dev/",
+        "jobTitle": "Full Stack Developer",
+        "knowsAbout": ["React", "Node.js", "MongoDB", "Full Stack Development"]
+      }
+    </script>
+    <title>Ankit Jadoun | Full Stack Developer | MERN Stack</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
