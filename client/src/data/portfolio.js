@@ -7,7 +7,7 @@ export const profile = {
   phone: "+91 7906232183",
   bio: "I build production-ready web apps across the MERN stack and Next.js. My work spans secure REST APIs, responsive interfaces, and cloud deployments. I’m pursuing an MCA while building reliable products with clean architecture and performance in mind.",
   availability: "Open to opportunities",
-  resumePath: "/Ankit_Jadoun_Resume.docx"
+  resumePath: "/Ankit_Jadoun_Resume.pdf"
 };
 
 export const navItems = [
