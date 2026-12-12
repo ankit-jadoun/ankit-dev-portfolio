@@ -21,7 +21,7 @@ export const skills = [
   { category: "Frontend", items: ["React.js", "Next.js", "TypeScript", "JavaScript ES6+", "Redux Toolkit", "HTML5", "CSS3", "Tailwind CSS", "Responsive design"] },
   { category: "Backend", items: ["Node.js", "Express.js", "RESTful APIs", "JWT authentication", "Socket.IO", "Role-based access", "Multer", "Stripe", "Razorpay"] },
   { category: "Databases", items: ["MongoDB", "Mongoose", "MySQL", "PostgreSQL", "Redis"] },
-  { category: "Tools & Cloud", items: ["Git & GitHub", "Postman", "Docker", "Docker Compose", "AWS", "Cloudinary", "PM2", "Vercel", "Render", "Firebase"] }
+  { category: "Tools & Cloud", items: ["Git & GitHub", "Postman", "Cloudinary", "AWS (EC2, CloudFront)", "Nginx", "Linux", "SSL/TLS & HTTPS", "Docker & Compose", "PM2", "Vercel", "Render", "Firebase"] }
 ];
 
 export const experience = [{
