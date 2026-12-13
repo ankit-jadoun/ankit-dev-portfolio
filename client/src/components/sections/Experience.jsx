@@ -13,7 +13,7 @@ export default function Experience() {
             <Reveal key={item.role} delay={index * 0.1}>
               <article className="timeline-card">
                 <div className="timeline-marker"><span /></div>
-                <div className="timeline-head"><div><span className="timeline-period">{item.period}</span><h3>{item.role}</h3><p className="timeline-company">{item.company}</p></div><FiArrowUpRight aria-hidden="true" /></div>
+                <div className="timeline-head"><div><div className="timeline-meta"><span className="timeline-period">{item.period}</span>{item.duration && <span className="timeline-duration">{item.duration}</span>}</div><h3>{item.role}</h3><p className="timeline-company">{item.company}</p></div><FiArrowUpRight aria-hidden="true" /></div>
                 <p className="timeline-description">{item.description}</p>
                 <ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
               </article>
