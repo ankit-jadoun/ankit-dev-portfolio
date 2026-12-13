@@ -30,9 +30,11 @@ export const experience = [{
   period: "July 2026 — Present",
   description: "Engineered scalable web application features with React.js, Node.js, and MongoDB, with a focus on modular architecture and maintainable code.",
   highlights: [
-    "Built secure REST APIs with authentication, role-based access, and server-side validation.",
-    "Improved MongoDB response times through indexing and pagination.",
-    "Collaborated on modules, code reviews, issue resolution, and coordinated releases."
+    "Built scalable full-stack features using React.js, Node.js, and MongoDB.",
+    "Organized application code into reusable components and maintainable modules.",
+    "Designed and integrated REST APIs with secure authentication, role-based access, and server-side validation.",
+    "Optimized MongoDB queries with indexing and pagination to improve response times.",
+    "Collaborated on feature integration, code reviews, technical issue resolution, and coordinated delivery."
   ]
 }];
 
