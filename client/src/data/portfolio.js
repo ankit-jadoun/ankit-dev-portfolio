@@ -5,7 +5,7 @@ export const profile = {
   location: "Hathras, Uttar Pradesh",
   email: "ankitjadoun360@gmail.com",
   phone: "+91 7906232183",
-  bio: "Full Stack Developer with 6+ months of hands-on industry experience building production-ready applications with the MERN stack, Next.js, and TypeScript. I build secure REST APIs, role-based access, real-time features, and payment integrations, and deploy applications to AWS and cloud platforms. Currently pursuing an MCA, with a focus on maintainable architecture, performance, and reliable user experiences.",
+  bio: "Full Stack Developer with 6+ months of industry experience building production-ready applications with MERN, Next.js, and TypeScript. I focus on secure APIs, real-time features, payment integrations, and reliable cloud deployments, with an eye for maintainable architecture and performance. Currently pursuing an MCA.",
   availability: "Open to opportunities",
   resumePath: "/Ankit_Jadoun_Full_Stack_Developer_Resume.pdf"
 };
@@ -28,7 +28,6 @@ export const experience = [{
   role: "Full Stack Developer Intern",
   company: "HSR Hi-Tech Solutions",
   period: "July 2026 — Present",
-  duration: "6+ months",
   description: "Engineered scalable web application features with React.js, Node.js, and MongoDB, with a focus on modular architecture and maintainable code.",
   highlights: [
     "Built secure REST APIs with authentication, role-based access, and server-side validation.",
